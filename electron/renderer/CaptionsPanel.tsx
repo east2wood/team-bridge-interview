@@ -104,14 +104,14 @@ export function CaptionsPanel() {
       )}
 
       <footer className="captions__actions">
-        <span className="muted small">Sends the strongly highlighted sentences.</span>
+        <span className="muted small">Both take the strongly highlighted sentences.</span>
         <div className="captions__buttons">
           <button
             disabled={sending !== null}
-            title="Copy the collected captions and send them to the support team's chat, tagged as a live caption"
-            onClick={() => void sendTo('chat')}
+            title="Copy the collected captions to the clipboard"
+            onClick={() => void sendTo('clipboard')}
           >
-            {sending === 'chat' ? 'Sending…' : 'Send to assistant'}
+            Copy to clipboard
           </button>
           <button
             className="primary"

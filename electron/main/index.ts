@@ -334,8 +334,8 @@ function refreshCaptions(): void {
 /**
  * Sends what Live Captions has shown since the last ask, up to the last
  * complete sentence — so pressing as the interviewer finishes sends their
- * question and not the start of whatever they say next — to the support chat
- * (Send to assistant) or to ChatGPT (Ask GPT).
+ * question and not the start of whatever they say next — to the clipboard
+ * (Copy to clipboard) or to ChatGPT (Ask GPT).
  */
 /**
  * After Ask GPT from the window's button, the interview window comes back to
@@ -373,19 +373,19 @@ async function sendCaptions(
       clipboard.writeText(last)
       return fail('info', 'Nothing new in Live Captions since the last send. The last question is on the clipboard.')
     }
-    return fail('info', `No completed sentence in Live Captions since the last send to ${to === 'chat' ? 'the assistant' : 'ChatGPT'}.`)
+    return fail('info', `No completed sentence in Live Captions since the last ${to === 'clipboard' ? 'copy' : 'send to ChatGPT'}.`)
   }
   log.info({ to, chars: question.length }, 'sending collected captions')
 
   // Both buttons copy the question whatever happens next: it is on the
-  // clipboard to paste elsewhere, and still there if the message or ChatGPT
-  // fails. (pasteIntoChatGPT copies it too, for its own Ctrl+V; this does
+  // clipboard to paste elsewhere, and still there if ChatGPT fails. (pasteIntoChatGPT copies it too, for its own Ctrl+V; this does
   // not depend on that.)
   clipboard.writeText(question)
 
-  if (to === 'chat') {
-    const result = await live.sendMessage(question, 'caption')
-    return result.ok ? result : fail('error', result.reason ?? 'The message was not sent.')
+  // Copy to clipboard is only that: nothing goes to the support chat.
+  if (to === 'clipboard') {
+    send(IPC.onNotice, { level: 'info', message: 'Copied to the clipboard.' })
+    return { ok: true }
   }
 
   const result = await pasteIntoChatGPT(question, { submit: true })

@@ -71,5 +71,5 @@ export interface CaptionsView {
   completeUntil: number
 }
 
-/** Where collected captions can be sent: the support chat, or ChatGPT. */
-export type CaptionTarget = 'chat' | 'chatgpt'
+/** Where collected captions can go: the clipboard only, or ChatGPT. */
+export type CaptionTarget = 'clipboard' | 'chatgpt'
