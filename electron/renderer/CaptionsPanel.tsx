@@ -108,7 +108,7 @@ export function CaptionsPanel() {
         <div className="captions__buttons">
           <button
             disabled={sending !== null}
-            title="Send the collected captions to the support team's chat, tagged as a live caption"
+            title="Copy the collected captions and send them to the support team's chat, tagged as a live caption"
             onClick={() => void sendTo('chat')}
           >
             {sending === 'chat' ? 'Sending…' : 'Send to assistant'}
@@ -116,7 +116,7 @@ export function CaptionsPanel() {
           <button
             className="primary"
             disabled={sending !== null}
-            title="Paste the collected captions into ChatGPT and send them"
+            title="Copy the collected captions, paste them into ChatGPT and send them"
             onClick={() => void sendTo('chatgpt')}
           >
             {sending === 'chatgpt' ? 'Sending to ChatGPT…' : 'Ask GPT'}
