@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import {
   app,
   BrowserWindow,
+  clipboard,
   dialog,
   ipcMain,
   Menu,
@@ -365,9 +366,22 @@ async function sendCaptions(
   const question = captions.take(showing.text, to)
   refreshCaptions()
   if (!question) {
+    // Ask GPT still leaves something to paste: the last question, which is
+    // what a second press with nothing new said is usually after.
+    const last = to === 'chatgpt' ? captions.lastQuestion() : null
+    if (last) {
+      clipboard.writeText(last)
+      return fail('info', 'Nothing new in Live Captions since the last ask. The last question is on the clipboard.')
+    }
     return fail('info', `No completed sentence in Live Captions since the last send to ${to === 'chat' ? 'the assistant' : 'ChatGPT'}.`)
   }
   log.info({ to, chars: question.length }, 'sending collected captions')
+
+  // Ask GPT copies the question whatever happens next: it is on the
+  // clipboard to paste elsewhere, and still there if ChatGPT cannot be
+  // driven. (pasteIntoChatGPT copies it too, for its own Ctrl+V; this does
+  // not depend on that.)
+  if (to === 'chatgpt') clipboard.writeText(question)
 
   if (to === 'chat') {
     const result = await live.sendMessage(question, 'caption')
