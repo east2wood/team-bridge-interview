@@ -223,11 +223,32 @@ input {
   border-color: color-mix(in srgb, var(--live) 45%, var(--border));
 }
 
-.livebadge {
+/* The row's badges, together on the right: whose round it is to assist, and
+   whether it is live. */
+.row__badges {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   margin-left: auto;
+}
+
+.rolebadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.livebadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 2px 9px;
   border-radius: 999px;
   font-size: 11px;

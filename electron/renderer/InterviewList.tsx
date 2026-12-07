@@ -110,19 +110,30 @@ export function InterviewList({
                 <span className="muted">{interview.company.name ?? 'No company'}</span>
                 {interview.candidate && <span>{interview.candidate.name}</span>}
               </span>
-              {interview.live && (
-                <span
-                  className="livebadge"
-                  title={
-                    interview.canListen
-                      ? 'Somebody is listening to this round now'
-                      : 'The interviewer is listening now — open it to join as assistant'
-                  }
-                >
-                  <span className="dot dot--live" aria-hidden /> Live
+              {(interview.supporting || interview.live) && (
+                <span className="row__badges">
+                  {interview.supporting && (
+                    <span className="rolebadge" title="You are this round's supporter: open it to assist the interviewer">
+                      Assistant
+                    </span>
+                  )}
+                  {interview.live && (
+                    <span
+                      className="livebadge"
+                      title={
+                        interview.canListen
+                          ? 'Somebody is listening to this round now'
+                          : 'The interviewer is listening now — open it to join as assistant'
+                      }
+                    >
+                      <span className="dot dot--live" aria-hidden /> Live
+                    </span>
+                  )}
                 </span>
               )}
-              <span className={`row__status muted ${interview.live ? 'row__status--after-badge' : ''}`}>
+              <span
+                className={`row__status muted ${interview.supporting || interview.live ? 'row__status--after-badge' : ''}`}
+              >
                 {interview.status}
               </span>
               <span className="row__chevron" aria-hidden>

@@ -88,11 +88,20 @@ const PROFILE_BLOCKS: [key: string, label: string][] = [
   ['description', 'Description'],
   ['skills', 'Skills'],
   ['experience', 'Experience'],
+  // What the companies in Experience do, how big they are: what an
+  // interviewer asks about ("tell me about your last company") and a resume
+  // rarely says.
+  ['companies_info', 'About the companies in my experience'],
   ['education', 'Education'],
 ]
 
-/** Already said above the profile, from the same record. */
-const SAID_ALREADY = new Set(['resume_title'])
+/**
+ * Left out of the briefing. resume_title is said above the profile already.
+ * excluded_companies is the companies the candidate will not apply to — a
+ * job-hunting setting, which in an interview briefing reads like a list of
+ * employers and would mislead.
+ */
+const SAID_ALREADY = new Set(['resume_title', 'excluded_companies'])
 
 function profileOf(fields: Record<string, FaceValue>): { lines: string[]; blocks: string[] } {
   const named = new Set([...PROFILE_FIELDS, ...PROFILE_BLOCKS].map(([key]) => key))

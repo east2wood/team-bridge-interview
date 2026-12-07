@@ -23,6 +23,8 @@ export interface Interview {
   live: boolean
   /** Whether you may start and stop listening: only the round's interviewer may. */
   canListen: boolean
+  /** You are the round's supporter: named to assist its interviewer. */
+  supporting: boolean
   position: { title: string | null }
   company: { name: string | null }
   /** Absent when the caller may not see whose round it is. */
