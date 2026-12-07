@@ -270,6 +270,8 @@ interface RawInterview {
   live?: boolean
   /** Whether the key's holder is the round's interviewer. Older servers do not say. */
   can_listen?: boolean
+  /** Whether the key's holder is the round's supporter. Older servers do not say. */
+  supporting?: boolean
   position: { title: string | null }
   company: { name: string | null }
   candidate?: { id: number; name: string } | null
@@ -348,6 +350,7 @@ function toInterview(raw: RawInterview): Interview {
     live: raw.live === true,
     // A server that does not say also does not refuse, so silence is a yes.
     canListen: raw.can_listen !== false,
+    supporting: raw.supporting === true,
     position: raw.position,
     company: raw.company,
     candidate: raw.candidate ?? null,
