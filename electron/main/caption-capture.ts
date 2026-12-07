@@ -51,6 +51,11 @@ export class CaptionCapture {
     }
     return null
   }
+
+  /** The last question taken, wherever it went; null before the first. */
+  lastQuestion(): string | null {
+    return this.last?.question ?? null
+  }
 }
 
 /** How many trailing words of the last ask may have been revised since. */
